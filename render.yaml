@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: cathedral-of-praise
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cathedral-of-praise-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: APP_ORIGIN
+        sync: false
+      - key: DATABASE_SSL
+        value: true
+databases:
+  - name: cathedral-of-praise-db
+    plan: free
+    databaseName: cathedral_of_praise
+    user: cathedral_admin
